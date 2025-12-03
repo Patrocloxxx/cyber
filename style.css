@@ -1,0 +1,753 @@
+:root {
+    --bg-color: #ffffff; /* Fondo blanco */
+    --secondary-bg-color: #f8f9fa; /* Gris claro para elementos secundarios */
+    --text-color: #212529; /* Texto oscuro para legibilidad */
+    --primary-color: #0d6efd; /* Azul principal para acciones */
+    --primary-dark-color: #0b5ed7; /* Azul oscuro para hover */
+    --accent-color: #28a745; /* Verde para acentos y detalles */
+    --danger-color: #dc3545; /* Rojo para acciones de eliminación */
+    --header-bg: #333333; /* Gris oscuro para la cabecera */
+    --border-color: #dee2e6; /* Gris para bordes */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    position: relative; /* Necesario para el fondo con pseudo-elemento */
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    background-image: url('images/logo.png'); /* Asegúrate de que tu logo esté en la carpeta de imágenes */
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 50%; /* Ajusta el tamaño del logo como prefieras */
+    opacity: 0.1; /* Aumentamos un poco la visibilidad */
+    z-index: -1; /* Lo coloca detrás de todo el contenido */
+}
+
+.container {
+    width: 95%;
+    margin: auto;
+    overflow: hidden;
+    padding: 0 20px;
+}
+
+header {
+    position: sticky; top: 0;
+    width: 100%; z-index: 100;
+    background-color: var(--header-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--text-color);
+    padding: 15px 0;
+    min-height: 75px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+}
+
+header a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+header #branding h1 {
+    margin: 0;
+}
+
+header #branding h1 a {
+    font-size: 1.5rem;
+    color: #ffffff;
+}
+header #branding {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-wrapper {
+    display: flex;
+    align-items: center; /* Centra verticalmente los elementos de navegación */
+}
+
+.chat-icon-btn img {
+    height: 32px; /* Tamaño del mini logo */
+    width: 32px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    opacity: 0.9;
+    vertical-align: middle; /* Alinea el icono con el texto */
+    margin-top: 5px; /* Espacio entre el título y el icono */
+}
+
+.chat-icon-btn:hover img {
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+header nav {
+}
+
+header ul {
+    margin: 0;
+    padding: 0;
+}
+
+header li {
+    display: inline;
+    padding: 0 20px 0 20px;
+    vertical-align: middle;
+}
+
+header a:hover {
+    color: #dddddd; 
+    font-weight: bold;
+}
+
+.notifications {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 5px;
+}
+
+.notification-bell {
+    position: relative;
+    display: inline-block;
+}
+
+.notification-bell img {
+    width: 22px;
+    vertical-align: middle;
+}
+
+.notification-dot {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    background-color: red;
+    border-radius: 50%;
+}
+
+.chat-list-container {
+    max-width: 800px;
+    margin: auto;
+}
+
+.chat-list-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    text-decoration: none;
+    color: var(--text-color);
+    transition: background-color 0.3s;
+}
+
+.chat-list-item:hover {
+    background-color: var(--secondary-bg-color);
+}
+
+.chat-list-item .info {
+    flex-grow: 1;
+}
+
+.chat-list-item .info .user {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.chat-list-item .info .service {
+    color: #6c757d;
+}
+
+.unread-indicator {
+    width: 10px;
+    height: 10px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    margin-left: 20px;
+}
+
+main {
+    padding: 20px 0 60px; /* Aumentado el padding inferior para dar más espacio al final */
+    min-height: calc(100vh - 80px); /* Asegura que el contenido principal ocupe casi toda la altura visible */
+}
+
+h2 {
+    color: var(--text-color); 
+    text-align: center;
+    font-size: 2.5rem;
+    padding-bottom: 10px;
+    margin-bottom: 3rem;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.product {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    border-radius: 10px; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.product:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.product-image-container {
+    width: 100%;
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.4s ease; 
+    text-decoration: none; 
+}
+
+.product:hover .product-overlay {
+    opacity: 1;
+}
+
+.overlay-description {
+    font-size: 14px;
+    font-weight: 300;
+}
+
+.product:hover img {
+    transform: scale(1.1);
+}
+
+.product-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; 
+}
+
+
+.product img {
+    width: 100%;
+    object-fit: contain; 
+    height: 100%;
+    transition: transform 0.3s ease;
+}
+
+.product h3 {
+    font-size: 18px;
+    text-align: center;
+    margin: 0;
+}
+
+.product p {
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.btn {
+    display: inline-block;
+    background: var(--primary-color); 
+    color: #ffffff;
+    padding: 12px 24px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: auto; 
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    background: var(--primary-dark-color);
+    transform: translateY(-2px);
+}
+
+.service-form {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--secondary-gray);
+}
+
+.product-description {
+    margin-bottom: 20px; /* Añadimos un margen inferior para separar del formulario */
+}
+
+.service-form p {
+    color: var(--primary-color);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="number"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    border-radius: 5px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
+}
+
+.form-wrapper {
+    background-color: var(--bg-color);
+    padding: 2.5rem;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    max-width: 450px;
+    width: 100%;
+    margin: 2rem auto;
+    border: 1px solid var(--border-color);
+    text-align: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+}
+
+th {
+    background-color: var(--secondary-bg-color);
+    color: var(--text-color);
+}
+
+tr:nth-child(even) {
+    background-color: var(--secondary-bg-color);
+}
+
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('images/cyber_bg.jpg') no-repeat center center/cover;
+    color: #fff;
+    height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+}
+
+.company-title {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 3rem; 
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* --- Estilos para el Panel "Mi Cuenta" --- */
+
+/* Contenedor para el filtro de fechas */
+.date-filter-form {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    border: 1px solid #eee;
+}
+
+.date-filter-form h4 {
+    margin-top: 0;
+    color: var(--primary-color);
+}
+
+.date-filter-form form {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.date-filter-form .form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.date-filter-form label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+}
+
+.date-filter-form input[type="date"] {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.date-filter-form .btn-secondary {
+    background-color: #6c757d;
+}
+.date-filter-form .btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+/* Estilos para la tabla o lista de pedidos */
+.order-list {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.order-list th, .order-list td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.order-list th {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.order-list tr:nth-child(even) {
+    background-color: var(--secondary-bg-color);
+}
+
+.order-list tr:hover {
+    background-color: #e9e9e9;
+}
+
+/* Estilos para el estado del pedido */
+.status {
+    padding: 5px 12px;
+    border-radius: 15px;
+    color: white;
+    font-size: 0.85em;
+    text-align: center;
+    display: inline-block;
+    min-width: 80px;
+}
+
+.status.completed, .status.completado {
+    background-color: var(--accent-color); /* Verde */
+}
+
+.status.pending, .status.pendiente {
+    background-color: #ffc107; /* Amarillo */
+    color: #333;
+}
+
+.status.cancelled, .status.cancelado {
+    background-color: #dc3545; /* Rojo */
+}
+
+.clickable-row {
+    cursor: pointer;
+}
+
+.clickable-row:hover {
+    background-color: #dbeafe !important; /* Un azul claro para destacar */
+}
+
+/* Estilos para la página de detalle de pedido */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Centra el título */
+    position: relative; /* Para posicionar la flecha */
+    margin-bottom: 2rem;
+}
+
+.page-header h2 {
+    margin: 0;
+}
+
+.back-arrow {
+    position: absolute;
+    left: 0;
+    font-size: 2.2rem; /* Un poco más pequeño */
+    color: #6c757d; /* Un gris intermedio y elegante */
+    text-decoration: none;
+    line-height: 1;
+    transition: color 0.3s ease; /* Transición suave para el color */
+}
+
+.back-arrow:hover {
+    color: #343a40; /* Se oscurece un poco al pasar el ratón */
+}
+
+.order-summary {
+    background-color: var(--secondary-bg-color);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.order-summary p {
+    margin: 0 0 10px;
+    font-size: 1.1rem;
+}
+
+.order-details-list {
+    margin-top: 20px;
+}
+
+.order-details-list .item-image img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.order-details-list .item-image {
+    width: 80px;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* --- Estilos para el Chat Widget --- */
+.chat-widget {
+    position: fixed;
+    bottom: 20px;
+    left: -400px; /* Inicia fuera de la pantalla */
+    width: 370px;
+    height: 500px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    z-index: 1001;
+    transition: left 0.4s ease-in-out;
+}
+
+.chat-widget.open {
+    left: 20px; /* Se desliza a la vista */
+}
+
+.chat-widget-header {
+    background-color: var(--header-bg);
+    color: #fff;
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.chat-widget-header h4 {
+    margin: 0;
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chat-widget-header .close-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.6rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.chat-widget-body {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background-color: var(--secondary-bg-color);
+    display: flex;
+    flex-direction: column-reverse; /* Muestra los mensajes nuevos abajo */
+}
+
+.chat-widget-footer {
+    padding: 10px;
+    border-top: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.chat-widget-footer form {
+    display: flex;
+    gap: 10px;
+}
+
+/* --- Estilos para los mensajes dentro del chat --- */
+.chat-widget-body {
+    display: flex;
+    flex-direction: column; /* Orden normal para que el scroll funcione bien */
+}
+
+.message {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+    max-width: 80%;
+}
+
+.message-content {
+    padding: 8px 12px;
+    border-radius: 18px;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+.message.sent {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+.message.sent .message-content { background-color: #dcf8c6; }
+
+.message.received { align-self: flex-start; }
+.message.received .message-content { background-color: #fff; border: 1px solid #eee; }
+.message .timestamp { font-size: 0.75em; color: #999; margin-top: 3px; }
+
+/* --- Estilos para el Footer --- */
+footer {
+    background-color: var(--header-bg);
+    color: #a9a9a9;
+    padding: 40px 0;
+    margin-top: 40px;
+}
+
+footer .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+footer h4 {
+    color: #ffffff;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+footer p, footer a {
+    color: #a9a9a9;
+    text-decoration: none;
+    margin-bottom: 8px;
+    display: block;
+}
+
+footer a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #444;
+}
+
+.social-links {
+    margin-top: 15px;
+}
+
+.social-links a {
+    display: inline-block;
+    margin: 0 10px;
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.social-links a:hover {
+    transform: scale(1.2);
+    color: var(--primary-color);
+}
